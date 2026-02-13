@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Swerte ko</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        font-family: 'Poppins', system-ui, sans-serif;
+        color: white;
+        text-align: center;
+        position: relative;
+
+        /* Animated gradient background */
+        background: linear-gradient(-45deg, #2a003f, #4c1d95, #7e22ce, #ec4899);
+        background-size: 400% 400%;
+        animation: gradientMove 12s ease infinite;
+    }
+
+    @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* Floating glow blobs */
+    .blob {
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        filter: blur(120px);
+        opacity: 0.5;
+        animation: float 18s ease-in-out infinite;
+    }
+
+    .blob1 {
+        background: #a855f7;
+        top: -100px;
+        left: -100px;
+    }
+
+    .blob2 {
+        background: #ec4899;
+        bottom: -120px;
+        right: -120px;
+        animation-delay: 6s;
+    }
+
+    @keyframes float {
+        0%,100% { transform: translateY(0px); }
+        50% { transform: translateY(60px); }
+    }
+
+    h1 {
+        font-size: 3rem;
+        z-index: 2;
+        position: relative;
+        background: linear-gradient(90deg, #ffffff, #f0abfc);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+</style><style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        font-family: 'Poppins', system-ui, sans-serif;
+        color: white;
+        text-align: center;
+        position: relative;
+
+        background: linear-gradient(-45deg, #2a003f, #4c1d95, #7e22ce, #ec4899);
+        background-size: 400% 400%;
+        animation: gradientMove 12s ease infinite;
+    }
+
+    @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+        font-size: 3rem;
+        z-index: 10;
+        position: relative;
+        background: linear-gradient(90deg, #ffffff, #f0abfc);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        bottom: -50px;
+        font-size: 24px;
+        opacity: 0.8;
+        animation: floatUp linear forwards;
+        pointer-events: none;
+    }
+
+    @keyframes floatUp {
+        from {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-110vh);
+            opacity: 0;
+        }
+    }
+</style>
+
+
+</head>
+<body>
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+
+    <h1>Yeyeyyyy, ganda mo talaga crush!</h1>
+<script>
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = ["💜", "💖", "💕", "💘", "💗"][Math.floor(Math.random() * 5)];
+
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.fontSize = (20 + Math.random() * 20) + "px";
+        heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 10000);
+    }
+
+    setInterval(createHeart, 500);
+</script>
+
+    <!-- Looping Audio -->
+    <audio id="loveAudio" src="new-sound.mp3" autoplay loop></audio>
+
+    <script>
+        const audio = document.getElementById("loveAudio");
+
+        window.addEventListener("load", () => {
+            audio.volume = 0.9;
+            audio.loop = true; // extra safety
+            audio.play().catch(() => {
+                console.log("Autoplay blocked");
+            });
+        });
+    </script>
+
+</body>
+</html>

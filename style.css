@@ -1,0 +1,136 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', system-ui, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+    position: relative;
+
+    /* Animated romantic gradient */
+    background: linear-gradient(-45deg, #2a003f, #4c1d95, #7e22ce, #ec4899);
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Soft glowing blobs */
+.blob {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.5;
+    animation: float 18s ease-in-out infinite;
+    z-index: 0;
+}
+
+.blob1 {
+    background: #a855f7;
+    top: -100px;
+    left: -100px;
+}
+
+.blob2 {
+    background: #ec4899;
+    bottom: -120px;
+    right: -120px;
+    animation-delay: 6s;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0px); }
+    50% { transform: translateY(60px); }
+}
+
+.container {
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+h1 {
+    font-size: 2.6rem;
+    margin-bottom: 80px;
+    background: linear-gradient(90deg, #ffffff, #f0abfc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Balanced buttons */
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 220px;
+}
+
+.btn {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: none;
+    font-size: 1.4rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: white;
+    position: relative;
+    z-index: 10;
+}
+
+.yes {
+    background: linear-gradient(135deg, #a855f7, #ec4899);
+}
+
+.no {
+    background: linear-gradient(135deg, #6b21a8, #9333ea);
+}
+
+/* YES grow animation */
+@keyframes pulseGrow {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.6); }
+    100% { transform: scale(1); }
+}
+
+.growing {
+    animation: pulseGrow 0.8s infinite;
+}
+
+/* Emoji layer fix */
+#emojiLayer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.emoji {
+    position: absolute;
+    font-size: 28px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(-40px);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
